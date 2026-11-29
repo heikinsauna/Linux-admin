@@ -122,43 +122,10 @@ sequenceDiagram
 POST /viikko5/chat
 ```
 
-Request:
-
-```json
-{
-  "message": "Hello"
-}
-```
-
-Response:
-
-```json
-{
-  "response": "Hi, how can I help?"
-}
-```
-
----
-
 ### Load History
 
 ```http
 GET /viikko5/history
-```
-
-Response:
-
-```json
-[
-  {
-    "role": "user",
-    "content": "Hello"
-  },
-  {
-    "role": "assistant",
-    "content": "Hi!"
-  }
-]
 ```
 
 ---
