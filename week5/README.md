@@ -108,6 +108,7 @@ sequenceDiagram
 | Column | Type |
 |----------|----------|
 | id | Integer |
+| session_id | String(64) |
 | role | String(20) |
 | content | Text |
 | timestamp | DateTime |
