@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Week 7 - Apparmor</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Week 7 - Apparmor</h1>
+    <p>Linux Security Implementation and Testing</p>
+</header>
+
+<main>
+    <section class="dashboard">
+
+        <!-- Screenshot 1 -->
+        <article class="card">
+            <h2>1. TCP Logger & Enforcement</h2>
+
+            <button class="image-button" type="button">
+                <img
+                    src="img/screenshot1.png"
+                    alt="TCP logger testing and AppArmor enforcement"
+                    class="screenshot"
+                    loading="lazy"
+                >
+            </button>
+
+            <p>
+                Testing the TCP logger, inspecting log file
+                attributes, and activating the AppArmor profile.
+                The application successfully appends data to
+                the protected log file.
+            </p>
+        </article>
+
+        <!-- Screenshot 2 -->
+        <article class="card">
+            <h2>2. Access Restrictions</h2>
+
+            <button class="image-button" type="button">
+                <img
+                    src="img/screenshot2.png"
+                    alt="AppArmor file access restriction tests"
+                    class="screenshot"
+                    loading="lazy"
+                >
+            </button>
+
+            <p>
+                Testing file access restrictions under the
+                tcp-logger profile. Reading the protected log
+                returns EACCES, while opening it for writing
+                returns EPERM.
+            </p>
+        </article>
+
+        <!-- Screenshot 3 -->
+        <article class="card">
+            <h2>3. Security Verification</h2>
+
+            <button class="image-button" type="button">
+                <img
+                    src="img/screenshot3.png"
+                    alt="File write restrictions and security verification"
+                    class="screenshot"
+                    loading="lazy"
+                >
+            </button>
+
+            <p>
+                Verifying file write restrictions.
+                Opening the protected log for writing fails,
+                and creating a test file under /tmp is denied
+                when using the AppArmor profile.
+            </p>
+        </article>
+
+        <!-- Screenshot 4 -->
+        <article class="card">
+            <h2>4. File Access & Execution</h2>
+
+            <button class="image-button" type="button">
+                <img
+                    src="img/screenshot4.png"
+                    alt="AppArmor denying access to system files and commands"
+                    class="screenshot"
+                    loading="lazy"
+                >
+            </button>
+
+            <p>
+                Testing restrictions against system resources.
+                Reading /etc/passwd and executing /usr/bin/id
+                are both denied with EACCES under the
+                tcp-logger profile.
+            </p>
+        </article>
+
+        <!-- Screenshot 5 -->
+        <article class="card">
+            <h2>5. Systemd Integration</h2>
+
+            <button class="image-button" type="button">
+                <img
+                    src="img/screenshot5.png"
+                    alt="Systemd service configuration and TCP logger testing"
+                    class="screenshot"
+                    loading="lazy"
+                >
+            </button>
+
+            <p>
+                Configuring the TCP logger as a systemd service
+                with the AppArmor profile. The service starts
+                successfully, receives TCP messages, and
+                writes them to the log file.
+            </p>
+        </article>
+
+        <!-- Documentation -->
+        <article class="card documentation">
+            <h2>6. Project Documentation</h2>
+
+            <h3>Objective</h3>
+            <p>
+                The objective was to secure a Node.js TCP
+                logging application on an Ubuntu virtual
+                server using AppArmor.
+            </p>
+
+            <h3>Implementation</h3>
+            <p>
+                A custom AppArmor profile named tcp-logger
+                was configured and loaded in enforce mode.
+                The application runs under a dedicated
+                tcplogger user account.
+            </p>
+
+            <h3>Security Testing</h3>
+            <p>
+                File access and execution restrictions were
+                tested using Node.js commands. The tests
+                included reading protected files, writing
+                to restricted locations, and executing
+                system commands.
+            </p>
+
+            <h3>Systemd Integration</h3>
+            <p>
+                A systemd service was configured with the
+                AppArmor profile. The service was enabled,
+                started successfully, and verified using
+                systemctl and process information.
+            </p>
+
+            <h3>Results</h3>
+            <p>
+                The TCP logger continued receiving and
+                recording messages while restricted operations
+                were denied. The final test confirmed that
+                the systemd service was operational.
+            </p>
+        </article>
+
+    </section>
+</main>
+
+<!-- Image viewer -->
+<div
+    id="imageModal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Screenshot viewer"
+    aria-hidden="true"
+>
+    <button
+        id="closeModal"
+        class="close"
+        type="button"
+        aria-label="Close screenshot"
+    >
+        &times;
+    </button>
+
+    <img id="modalImage" alt="Enlarged screenshot">
+</div>
+
+</body>
+</html>
